@@ -1,9 +1,10 @@
 import React from "react";
-import Button from "react-bootstrap";
+import {Button} from "react-bootstrap";
 
 export function HomePage() {
     function fun() {
     }
+
 
     // @ts-ignore
     return (
