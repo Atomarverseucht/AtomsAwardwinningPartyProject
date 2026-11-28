@@ -4,7 +4,7 @@ import helmet from "helmet";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import { Room } from "./room";
-import type { clientPayload } from "../shared/Payload";
+import type { clientPayload } from "../shared/serverPayload";
 import path from "path";
 import { fileURLToPath } from "url";
 

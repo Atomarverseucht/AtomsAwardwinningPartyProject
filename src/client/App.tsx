@@ -1,7 +1,11 @@
 import { Routes, Route} from "react-router-dom";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import HomePage from "./HomePage";
+import { Provider } from "react-redux";
+import 'bootstrap/dist/css/bootstrap.min.css';
+
+import {store} from "./store/store";
+import {HomePage} from "./HomePage";
 import Test3Fiber from "./test/Test3Fiber";
 
 export function App() {
@@ -21,6 +25,8 @@ export function App() {
 
 createRoot(document.getElementById("app")!).render(
     <BrowserRouter>
-        <App />
+        <Provider store={store}>
+            <App />
+        </Provider>
     </BrowserRouter>
 );

@@ -1,6 +1,7 @@
 import { Socket } from "socket.io";
 import {Player} from "../shared/Player";
-import type {clientPayload, Payload} from "../shared/Payload";
+import type {ServerPayload} from "../shared/serverPayload";
+import type {clientPayload} from "../shared/clientPayload";
 
 export class Room {
     public users = new Map<string, Player>();
@@ -34,11 +35,11 @@ export class Room {
         console.log(`server.onMessage ${data} from ${user}`);
     }
 
-    broadcast(payload: Payload) {
+    broadcast(payload: ServerPayload) {
         this.sockets.forEach((socket: Socket) => {socket.send(payload)});
     }
 
-    send(user: string, data: Payload) {
+    send(user: string, data: ServerPayload) {
         this.sockets.get(user)?.send(data);
     }
 
@@ -56,16 +57,16 @@ export class Room {
         return Array.from(this.users.values()).filter(p => p.isOnline)
     }
 
-    makePayload(type: "init" | "turn" | "names", ownUserId?: string): Payload {
+    makePayload(type: "init" | "turn" | "names", ownUserId?: string): ServerPayload {
         switch (type) {
             case "init":
                 return {
-                    users: this.getPlayers(),
+                    userList: this.getPlayers(),
                     ownId: ownUserId
                 };
             default:
                 return {
-                    users: this.getPlayers(),
+                    userList: this.getPlayers(),
                 };
         }
     }
