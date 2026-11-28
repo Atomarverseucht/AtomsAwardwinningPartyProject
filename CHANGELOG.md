@@ -1,3 +1,10 @@
+# [1.2.0-dev.3](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.2...1.2.0-dev.3) (2026-11-28)
+
+
+### Features
+
+* testStart ([c941ee9](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/c941ee9a7a2af58012f7fda3cbb963c9574fb67a))
+
 # [1.2.0-dev.2](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.1...1.2.0-dev.2) (2026-11-24)
 
 # [1.2.0-dev.1](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.1.4...1.2.0-dev.1) (2026-11-24)
