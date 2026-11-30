@@ -1,3 +1,10 @@
+# [1.2.0-dev.5](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.4...1.2.0-dev.5) (2026-11-30)
+
+
+### Features
+
+* added server structure, without the functionality ([3d4e142](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/3d4e142061cfeb3b369748145daec410bdb22ef0))
+
 # [1.2.0-dev.4](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.3...1.2.0-dev.4) (2026-11-28)
 
 
