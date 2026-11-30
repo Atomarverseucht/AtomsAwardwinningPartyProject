@@ -1,3 +1,10 @@
+# [1.2.0-dev.4](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.3...1.2.0-dev.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* testStart ([19aad9b](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/19aad9bd62d23a7c56c1574827e912d3e7f15690))
+
 # [1.2.0-dev.3](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.2...1.2.0-dev.3) (2026-11-28)
 
 
