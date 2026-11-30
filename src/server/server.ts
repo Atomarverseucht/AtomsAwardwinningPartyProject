@@ -3,16 +3,18 @@ import cors from "cors";
 import helmet from "helmet";
 import { createServer } from "http";
 import { Server } from "socket.io";
-import { Room } from "./room";
-import type { clientPayload } from "../shared/serverPayload";
+import { RoomController } from "./room/RoomController";
+import type { clientPayload } from "../shared/clientPayload";
 import path from "path";
 import { fileURLToPath } from "url";
+import type {IRoomController} from "./Interfaces/IRoomController";
+import {makeRoom} from "./Config";
 
 const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === "production";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-export let rooms = new Map<string, Room>();
+export let rooms = new Map<string, IRoomController>();
 
 export const app = express();
 app.use(
@@ -66,7 +68,7 @@ wss.on("connection", async (socket) => {
     const roomId = typeof room === "string" ? room : "default";
     console.log(roomId);
     if (!rooms.has(roomId)) {
-        rooms.set(roomId, new Room(roomId));
+        rooms.set(roomId, makeRoom(roomId));
     }
     const room_ = rooms.get(roomId)!;
     room_.initUser(socket, playerID as string);

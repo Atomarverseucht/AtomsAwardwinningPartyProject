@@ -1,5 +1,5 @@
 
 export type clientPayload = {
-    cmd: "open" | "changeName";
-    param: number | string;
+    trigger: string;
+    data?: string;
 }

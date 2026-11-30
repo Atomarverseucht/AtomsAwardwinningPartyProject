@@ -1,9 +1,10 @@
 import { Socket } from "socket.io";
-import {Player} from "../shared/Player";
-import type {ServerPayload} from "../shared/serverPayload";
-import type {clientPayload} from "../shared/clientPayload";
+import {Player} from "../../shared/Player";
+import type {ServerPayload} from "../../shared/serverPayload";
+import type {clientPayload} from "../../shared/clientPayload";
+import type {IRoomController} from "../Interfaces/IRoomController";
 
-export class Room {
+export class RoomController implements IRoomController {
     public users = new Map<string, Player>();
     private userCount = 1;
     private sockets = new Map<string, Socket>();
