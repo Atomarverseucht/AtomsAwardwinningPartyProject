@@ -3,13 +3,19 @@ import {Player} from "../../shared/Player";
 import type {ServerPayload} from "../../shared/serverPayload";
 import type {clientPayload} from "../../shared/clientPayload";
 import type {IRoomController} from "../Interfaces/IRoomController";
+import {ActiveGame} from "./ActiveGame";
+import Lobby from "./Lobby";
 
 export class RoomController implements IRoomController {
     public users = new Map<string, Player>();
     private userCount = 1;
     private sockets = new Map<string, Socket>();
+    private activeGame?: ActiveGame;
+    private lobby?: Lobby;
 
-    constructor(private readonly roomId: string) { }
+    constructor(private readonly roomId: string) {
+        this.lobby = new Lobby(this)
+    }
 
     initUser(socket: Socket, playerID: string) {
         console.log("conn.init")
@@ -70,5 +76,9 @@ export class RoomController implements IRoomController {
                     userList: this.getPlayers(),
                 };
         }
+    }
+
+    startGame(gameMode: string) {
+        this.activeGame = new ActiveGame(gameMode, this);
     }
 }

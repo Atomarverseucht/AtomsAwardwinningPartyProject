@@ -1,5 +1,5 @@
-import type {GameInfo} from "../../shared/GameInfo";
+import type {IGameMode} from "../gamemodes/IGameMode";
 
-export interface IGameModeController extends GameInfo {
-
+export interface IGameModeController{
+    selectGame(gameMode: string): IGameMode
 }

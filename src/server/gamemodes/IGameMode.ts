@@ -1,5 +1,5 @@
-import type {GameInfoServer} from "../Interfaces/GameInfoServer";
+import type {IGameInfoServer} from "../Interfaces/IGameInfoServer";
 
-export interface IGameMode extends GameInfoServer {
+export interface IGameMode extends IGameInfoServer {
 
 }
