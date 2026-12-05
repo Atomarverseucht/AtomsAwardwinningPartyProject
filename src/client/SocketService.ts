@@ -1,31 +1,28 @@
 import { io as socketIO } from "socket.io-client";
-import type {clientPayload, Payload} from "../shared/Payload";
+import type {ServerPayload, ServerState} from "../shared/serverPayload";
+import type {clientPayload} from "../shared/clientPayload";
+import {useAppDispatch} from "./store/hooks";
+import {socketSlice, statePatched} from "./store/slices/socketSlice";
 
 export let connService: connectService
 
 export class connectService {
     private socket;
-    // public changeState: (newState: Partial<UIState>) => void = () => {}
 
-    constructor(memID?: number, readonly roomID?: string){
+    constructor( readonly roomID?: string){
         const id = roomID ?? randomString();
         const token = localStorage.getItem("token");
         this.socket = socketIO("http://localhost:3000", {
             auth: { token },
-            query: { room: id, memID: String(memID ?? 0), playerID: this.getPlayerId() }
+            query: { room: id, playerID: this.getPlayerId() }
         })
         this.socket.on("message", (data) => this.onMessage(data));
         connService = this;
     }
-/*
-    public setChangeState(f: (newState: Partial<UIState>) => void ): void {
-        this.changeState = f;
-    } */
 
-    private onMessage(data: any){
-        console.log("message: client", data);
-        // this.changeState(data as Partial<UIState>);
-        console.log("new Message: \n", data);
+    private onMessage(data: Partial<ServerState>){
+        const dispatch = useAppDispatch();
+        dispatch(statePatched(data));
     }
 
     public sendMessage(data: clientPayload){

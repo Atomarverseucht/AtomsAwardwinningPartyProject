@@ -1,10 +1,17 @@
-import {v4 as uuidv4} from "uuid";
+import type Identifiable from "./Identifiable";
 
-export class Player {
+export type Player = {
 
-    isOnline: boolean = true;
-    public readonly frontendId = uuidv4()
+    gameSpecific?: Identifiable;
 
-    constructor(public name: string,
-                public accountId?: string) { }
+    miniGameSpecific?: Identifiable;
+
+    general: generalPlayerData;
+
+    frontendId: string;
+}
+
+export type generalPlayerData = {
+    name: string;
+    isOnline: boolean;
 }

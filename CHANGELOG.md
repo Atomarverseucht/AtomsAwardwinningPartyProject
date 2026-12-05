@@ -1,3 +1,47 @@
+# [1.2.0-dev.7](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.6...1.2.0-dev.7) (2026-12-05)
+
+
+### Features
+
+* better server structure ([df80158](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/df801586f20b335e691bf6d390f36781105a89a3))
+
+# [1.2.0-dev.6](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.5...1.2.0-dev.6) (2026-12-01)
+
+
+### Features
+
+* added server structure, without the functionality 2 ([2fd6a16](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/2fd6a16a8ed007e0612594f2ae9a218a298ead6a))
+
+# [1.2.0-dev.5](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.4...1.2.0-dev.5) (2026-11-30)
+
+
+### Features
+
+* added server structure, without the functionality ([3d4e142](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/3d4e142061cfeb3b369748145daec410bdb22ef0))
+
+# [1.2.0-dev.4](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.3...1.2.0-dev.4) (2026-11-28)
+
+
+### Bug Fixes
+
+* testStart ([19aad9b](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/19aad9bd62d23a7c56c1574827e912d3e7f15690))
+
+# [1.2.0-dev.3](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.2...1.2.0-dev.3) (2026-11-28)
+
+
+### Features
+
+* testStart ([c941ee9](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/c941ee9a7a2af58012f7fda3cbb963c9574fb67a))
+
+# [1.2.0-dev.2](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.1...1.2.0-dev.2) (2026-11-24)
+
+# [1.2.0-dev.1](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.1.4...1.2.0-dev.1) (2026-11-24)
+
+
+### Features
+
+* Test3Fiber ([854f735](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/854f735a20f8a152f6ee3a191fc44829840e6998))
+
 ## [1.1.4](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.1.3...1.1.4) (2026-11-11)
 
 
