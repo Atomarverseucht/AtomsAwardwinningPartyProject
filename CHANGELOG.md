@@ -1,3 +1,10 @@
+# [1.2.0-dev.8](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.7...1.2.0-dev.8) (2026-12-05)
+
+
+### Bug Fixes
+
+* build ([c4c06b4](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/c4c06b4779e86e287b5fad280bfb8047aefbdd21))
+
 # [1.2.0-dev.7](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.6...1.2.0-dev.7) (2026-12-05)
 
 
