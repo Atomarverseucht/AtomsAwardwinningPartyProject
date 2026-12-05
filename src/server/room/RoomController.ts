@@ -1,5 +1,5 @@
 import { Socket } from "socket.io";
-import {Player} from "../../shared/Player";
+import type {Player} from "../../shared/Player";
 import type {ServerPayload} from "../../shared/serverPayload";
 import type {clientPayload} from "../../shared/clientPayload";
 import type {IRoomController} from "../Interfaces/IRoomController";
@@ -20,17 +20,18 @@ export class RoomController implements IRoomController {
     initUser(socket: Socket, playerID: string) {
         console.log("conn.init")
         const p = Array.from(this.users.entries()).find(([ connId , _]) => connId === playerID);
-        let user: Player;
+        let user: Player = {general: {name: "", isOnline: true}, frontendId: ""};
         if(p){
             const [oldK, pl] = p
             this.users.delete(oldK);
             this.sockets.delete(oldK);
-            pl.isOnline = true;
+            pl.general.isOnline = true;
             user = pl
         } else {
             const name = `Player ${this.userCount}`
             this.userCount++;
-            user = new Player(name, playerID);
+            user.general = {name: name, isOnline: true};
+            user.frontendId = playerID;
         }
         this.users.set(socket.id, user);
         const pl = this.makePayload("init", user.frontendId)
@@ -53,15 +54,14 @@ export class RoomController implements IRoomController {
     exitUser(userID: string){
         const player = this.users.get(userID);
         if (player) {
-            console.log("leave", player.accountId);
-            player.isOnline = false;
+            player.general.isOnline = false;
             this.users.delete(userID);
             this.users.set(userID, player)
         }
     }
 
     public getPlayers() {
-        return Array.from(this.users.values()).filter(p => p.isOnline)
+        return Array.from(this.users.values()).filter(p => p.general.isOnline)
     }
 
     makePayload(type: "init" | "turn" | "names", ownUserId?: string): ServerPayload {
