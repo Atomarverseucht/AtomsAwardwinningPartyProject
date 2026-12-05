@@ -1,3 +1,10 @@
+# [1.2.0-dev.7](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.6...1.2.0-dev.7) (2026-12-05)
+
+
+### Features
+
+* better server structure ([df80158](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/commit/df801586f20b335e691bf6d390f36781105a89a3))
+
 # [1.2.0-dev.6](https://github.com/Atomarverseucht/AtomsAwardwinningPartyProject/compare/1.2.0-dev.5...1.2.0-dev.6) (2026-12-01)
 
 
