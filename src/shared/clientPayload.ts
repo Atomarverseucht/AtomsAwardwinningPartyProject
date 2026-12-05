@@ -1,5 +1,7 @@
 
 export type clientPayload = {
     trigger: string;
-    data?: string;
+
+    // Data is defined by the used game
+    data?: unknown;
 }

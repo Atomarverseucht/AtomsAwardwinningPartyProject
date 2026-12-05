@@ -5,22 +5,33 @@ import type {clientPayload} from "../../shared/clientPayload";
 import type {IGameInfoServer} from "../Interfaces/IGameInfoServer";
 import type {IGameModeController} from "../Interfaces/IGameModeController";
 import {makeGMControl} from "../Config";
+import type Identifiable from "../../shared/Identifiable";
+import type {GameContainer} from "./GameContainer";
+import type Lobby from "./Lobby";
 
 export class ActiveGame {
-    miniGame?: IMiniGame;
+    miniGame?: GameContainer;
     gameModeController: IGameModeController;
-    readonly gameMode: IGameMode;
+    gameMode?: GameContainer;
+    lobby?: Lobby;
 
-    constructor( gameMode: string, readonly room: RoomController) {
+
+    constructor( gameSelect: string, readonly room: RoomController) {
         this.gameModeController = makeGMControl(room);
-        this.gameMode = this.gameModeController.selectGame(gameMode);
+        const gamem = this.gameModeController.selectGame(gameSelect);
+        this.gameMode = {
+            game: gamem,
+            gameState: gamem.initState
+        }
     }
 
     onMessage(data: clientPayload, user: string): void {
-        this.executeGameAction(this.miniGame ?? this.gameMode, data.trigger, data.data);
+        const game: GameContainer = this.miniGame ?? this.gameMode!;
+        this.executeGameAction(user, game, data.trigger, data.data);
     }
 
-    executeGameAction(game: IGameInfoServer, trigger: string, data?: string): void {
-        return game.actionMap.get(trigger)?.function(data);
+    executeGameAction<T>(userId: string, game: GameContainer, trigger: string, data?: T): void {
+        const user = this.room.users.get(userId)!;
+        return game.game.actionMap.get(trigger)?.function(data, user.gameSpecific!, user.general, game);
     }
 }

@@ -1,9 +1,9 @@
+import type Identifiable from "./Identifiable";
 
-export interface GameInfoShared {
+export interface GameInfoShared extends Identifiable {
     readonly name: string,
     readonly description: string,
     readonly titlePicture: string,
-    readonly Id: string,
 }
 
 export interface GameInfoClient extends GameInfoShared {
